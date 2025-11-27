@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan - Pineapple Ripeness AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/scan.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">🍍</span>
+        <span class="logo-text">PINEAPPLE</span>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link active">Scan</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="team.html" class="nav-link">Team</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="scan-main">
+    <div class="scan-container">
+      <div class="scan-header">
+        <h1 class="scan-title">🍍 Pineapple Ripeness Scanner</h1>
+        <p class="scan-subtitle">Use your camera or upload an image to detect pineapple ripeness instantly</p>
+      </div>
+
+      <div class="scan-grid">
+        <!-- Camera Section -->
+        <section class="scan-card">
+          <div class="card-header">
+            <h2>📹 Live Camera</h2>
+            <p>Point your camera at a pineapple</p>
+          </div>
+          <div class="camera-container">
+            <video id="camera" autoplay playsinline></video>
+          </div>
+          <button class="btn btn-primary" id="scanBtn">
+            <span class="btn-icon">📸</span>
+            Scan From Camera
+          </button>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="scan-card">
+          <div class="card-header">
+            <h2>📤 Upload Image</h2>
+            <p>Choose a pineapple photo from your device</p>
+          </div>
+          <div class="upload-container">
+            <label for="uploadInput" class="upload-label">
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <div class="upload-icon">🖼️</div>
+                <p>Click to upload image</p>
+                <span>JPG, PNG (Max 10MB)</span>
+              </div>
+              <img id="preview" class="preview-img" />
+            </label>
+            <input type="file" id="uploadInput" accept="image/*" style="display: none;">
+          </div>
+          <button class="btn btn-primary" id="uploadScanBtn">
+            <span class="btn-icon">🔍</span>
+            Scan Uploaded Image
+          </button>
+        </section>
+      </div>
+
+      <!-- Result Section -->
+      <section class="result-section">
+        <div class="result-card">
+          <h2>🎯 Classification Result</h2>
+          <div class="result-content">
+            <p id="result" class="result-text">Waiting for scan...</p>
+            <div class="result-details">
+              <div class="detail-item">
+                <span class="detail-label">Processing Time:</span>
+                <span id="time" class="detail-value">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>🍍 Powered by TensorFlow.js | © 2025 PINEAPPLE</p>
+  </footer>
+
+  <script type="module" src="js/scan.js"></script>
+</body>
+</html>

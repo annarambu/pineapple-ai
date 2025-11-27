@@ -1,0 +1,196 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fff9e6;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navigation */
+.navbar {
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #6b8e23;
+}
+
+.logo-icon {
+  font-size: 28px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #666;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #6b8e23;
+}
+
+/* Main Content */
+.team-main {
+  flex: 1;
+  padding: 60px 30px;
+}
+
+.team-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.team-title {
+  font-size: 48px;
+  color: #6b8e23;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.team-subtitle {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 60px;
+}
+
+/* Team Grid - SEJAJAR */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start; /* Penting: agar semua card mulai dari atas yang sama */
+}
+
+/* Team Card */
+.team-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%; /* Penting: agar semua card sama tinggi */
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 35px rgba(107, 142, 35, 0.2);
+}
+
+/* Member Photo - SEJAJAR & SAMA UKURAN */
+.member-photo {
+  width: 180px;
+  height: 180px; /* Fixed height agar semua sama */
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  border: 5px solid #6b8e23;
+  overflow: hidden;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevent shrinking */
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Penting: agar foto tidak terdistorsi */
+  object-position: center;
+}
+
+.photo-placeholder {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  padding: 20px;
+  line-height: 1.4;
+}
+
+/* Member Info */
+.member-name {
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.member-id {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Footer */
+.footer {
+  background: #2c3e50;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 15px;
+  }
+
+  .team-title {
+    font-size: 36px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .member-photo {
+    width: 160px;
+    height: 160px;
+  }
+}
